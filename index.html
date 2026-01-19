@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide Complet RJ45 - Câblage Ethernet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --light-bg: #f5f7fa;
+            --dark-bg: #1a1a2e;
+            --text-light: #333;
+            --text-dark: #f5f7fa;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+        
+        .dark-mode {
+            --primary-color: #4fc3f7;
+            --secondary-color: #bb86fc;
+            --accent-color: #ff5252;
+            --warning-color: #ffb74d;
+            --light-bg: #121212;
+            --dark-bg: #0d0d0d;
+            --text-light: #f5f7fa;
+            --text-dark: #e0e0e0;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-light);
+            line-height: 1.7;
+            padding-bottom: 40px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #4a6491 100%);
+            color: white;
+            padding: 3rem 0 2rem;
+            text-align: center;
+            border-bottom: 5px solid var(--primary-color);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--success-color));
+        }
+        
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.8rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 0.8s ease;
+        }
+        
+        header p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+        
+        .controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .theme-toggle, .print-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+        
+        .theme-toggle:hover, .print-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.1) rotate(10deg);
+            border-color: white;
+        }
+        
+        nav {
+            background-color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        .dark-mode nav {
+            background-color: var(--dark-bg);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            cursor: pointer;
+            padding: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        nav li {
+            margin: 0;
+        }
+        
+        nav a {
+            display: block;
+            padding: 22px 25px;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+            position: relative;
+        }
+        
+        .dark-mode nav a {
+            color: var(--text-dark);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--primary-color);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+        
+        nav a:hover::after, nav a.active::after {
+            width: 80%;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--primary-color);
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+        
+        section {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            padding: 2.8rem;
+            margin: 2.5rem auto;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            animation: fadeIn 0.6s ease;
+        }
+        
+        .dark-mode section {
+            background-color: #1e1e2e;
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        section:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        h2 {
+            color: var(--secondary-color);
+            border-left: 5px solid var(--primary-color);
+            padding-left: 20px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 2rem;
+        }
+        
+        .dark-mode h2 {
+            color: var(--text-dark);
+        }
+        
+        h2 i {
+            color: var(--primary-color);
+        }
+        
+        h3 {
+            color: var(--secondary-color);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .dark-mode h3 {
+            color: var(--text-dark);
+        }
+        
+        .normes-comparaison, .cables-comparaison {
+            overflow-x: auto;
+            margin: 2.5rem 0;
+            border-radius: 10px;
+            padding: 5px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        thead {
+            background: linear-gradient(135deg, var(--primary-color), #2980b9);
+            color: white;
+        }
+        
+        th, td {
+            padding: 18px;
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        th {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        tbody tr {
+            transition: var(--transition);
+        }
+        
+        tbody tr:hover {
+            background-color: rgba(52, 152, 219, 0.08);
+            transform: scale(1.005);
+        }
+        
+        tbody tr:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+        
+        .dark-mode tbody tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+        
+        .t568a td:nth-child(2) {
+            background-color: rgba(46, 204, 113, 0.15);
+            font-weight: 600;
+            color: #27ae60;
+        }
+        
+        .t568b td:nth-child(3) {
+            background-color: rgba(231, 76, 60, 0.15);
+            font-weight: 600;
+            color: #c0392b;
+        }
+        
+        .cable-6-fils {
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        .cable-8-fils {
+            background-color: rgba(46, 204, 113, 0.1);
+        }
+        
+        .cable-12-fils {
+            background-color: rgba(155, 89, 182, 0.1);
+        }
+        
+        .image-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 2.5rem 0;
+        }
+        
+        .image-card {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            background-color: white;
+            position: relative;
+        }
+        
+        .image-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .image-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .image-card p {
+            padding: 18px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--secondary-color);
+            background-color: rgba(0, 0, 0, 0.02);
+            margin: 0;
+        }
+        
+        .dark-mode .image-card p {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-dark);
+        }
+        
+        .diagram-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 2rem 0;
+        }
+        
+        .diagram {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.05), rgba(41, 128, 185, 0.05));
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid rgba(52, 152, 219, 0.2);
+            transition: var(--transition);
+        }
+        
+        .diagram:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.2);
+        }
+        
+        .pin-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+            align-items: center;
+        }
+        
+        .pin-row {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            max-width: 250px;
+        }
+        
+        .pin-number {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .pin-color {
+            flex-grow: 1;
+            height: 25px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
+        }
+        
+        .etapes {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 2.5rem 0;
+        }
+        
+        .etape {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.05), rgba(41, 128, 185, 0.05));
+            border-radius: 12px;
+            border-left: 5px solid var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        .etape:hover {
+            transform: translateX(10px);
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(41, 128, 185, 0.1));
+        }
+        
+        .etape-numero {
+            background: linear-gradient(135deg, var(--primary-color), #2980b9);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .quiz-container {
+            background: linear-gradient(135deg, rgba(155, 89, 182, 0.05), rgba(52, 152, 219, 0.05));
+            border-left-color: #9b59b6;
+        }
+        
+        .quiz-question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .quiz-option {
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quiz-option:hover {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-color: var(--primary-color);
+        }
+        
+        .quiz-option.selected {
+            background-color: rgba(52, 152, 219, 0.2);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .quiz-option.correct {
+            background-color: rgba(46, 204, 113, 0.3);
+            border-color: var(--success-color);
+            color: #27ae60;
+        }
+        
+        .quiz-option.incorrect {
+            background-color: rgba(231, 76, 60, 0.3);
+            border-color: var(--accent-color);
+            color: #c0392b;
+        }
+        
+        .quiz-result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .quiz-result.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .quiz-result.success {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: #27ae60;
+        }
+        
+        .quiz-result.error {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: #c0392b;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, var(--primary-color), #2980b9);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+            background: linear-gradient(135deg, #2980b9, var(--primary-color));
+        }
+        
+        .calculator {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.05), rgba(46, 204, 113, 0.05));
+            border-left-color: var(--success-color);
+        }
+        
+        .calculator-input {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .calculator-input input, .calculator-input select {
+            padding: 12px 18px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .calculator-input input:focus, .calculator-input select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .calculator-result {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.2rem;
+            display: none;
+        }
+        
+        .calculator-result.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .highlight-cost {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--primary-color);
+            background-color: rgba(52, 152, 219, 0.1);
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        
+        .dark-mode .highlight-cost {
+            background-color: rgba(52, 152, 219, 0.2);
+        }
+        
+        .note {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid;
+        }
+        
+        .warning-note {
+            background-color: rgba(243, 156, 18, 0.1);
+            border-left-color: var(--warning-color);
+        }
+        
+        .info-note {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-left-color: var(--primary-color);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 2.5rem;
+            color: #7f8c8d;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            background-color: rgba(0, 0, 0, 0.02);
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .dark-mode footer {
+            background-color: rgba(255, 255, 255, 0.03);
+            color: #bdc3c7;
+            border-top-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 992px) {
+            .etapes, .diagram-container {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background-color: white;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+            
+            .dark-mode nav ul {
+                background-color: var(--dark-bg);
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav a {
+                padding: 18px 25px;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            }
+            
+            .dark-mode nav a {
+                border-bottom-color: rgba(255, 255, 255, 0.05);
+            }
+            
+            header h1 {
+                font-size: 2rem;
+                padding-top: 20px;
+            }
+            
+            header p {
+                font-size: 1.1rem;
+            }
+            
+            section {
+                padding: 1.8rem;
+            }
+            
+            .controls {
+                top: 15px;
+                right: 15px;
+            }
+            
+            .calculator-input {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .calculator-input input, .calculator-input select {
+                min-width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            section {
+                padding: 1.5rem;
+                margin: 1.5rem auto;
+            }
+            
+            .image-container {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- EN-TÊTE -->
+    <header>
+        <div class="controls">
+            <button class="theme-toggle" id="themeToggle" title="Changer le thème">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="print-btn" id="printBtn" title="Imprimer le guide">
+                <i class="fas fa-print"></i>
+            </button>
+        </div>
+        <div class="container">
+            <h1><i class="fas fa-network-wired"></i> Guide Complet RJ45</h1>
+            <p>Maîtrisez le câblage Ethernet avec nos tutoriels interactifs et outils pratiques</p>
+        </div>
+    </header>
+
+    <!-- MENU DE NAVIGATION -->
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-bolt"></i> RJ45 Pro
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul id="mainMenu">
+                <li><a href="#introduction" class="active"><i class="fas fa-home"></i> Introduction</a></li>
+                <li><a href="#normes"><i class="fas fa-project-diagram"></i> Normes</a></li>
+                <li><a href="#cables-fils"><i class="fas fa-cable-car"></i> Câbles 6/8/12 fils</a></li>
+                <li><a href="#etapes"><i class="fas fa-tools"></i> Tutoriel</a></li>
+                <li><a href="#outils"><i class="fas fa-toolbox"></i> Outils</a></li>
+                <li><a href="#quiz"><i class="fas fa-question-circle"></i> Quiz</a></li>
+                <li><a href="#calculateur"><i class="fas fa-calculator"></i> Calculateur</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="container">
+        <!-- SECTION INTRODUCTION -->
+        <section id="introduction">
+            <h2><i class="fas fa-info-circle"></i> Introduction au RJ45</h2>
+            <p>Le connecteur <strong>RJ45</strong> (Registered Jack 45) est le connecteur standard utilisé pour les câbles Ethernet, permettant la connexion réseau des ordinateurs, routeurs, switchs et autres équipements réseau.</p>
+            <p>Un câble Ethernet contient 4 paires de fils torsadés, soit 8 fils au total, chacun avec un code couleur spécifique. L'ordre de ces fils dans le connecteur suit des normes précises pour assurer une communication réseau optimale et éviter les interférences.</p>
+            
+            <div class="image-container">
+                <div class="image-card">
+                    <img src="connecteur.jpeg" alt="Connecteurs RJ45">
+                    <p><i class="fas fa-ethernet"></i> Connecteurs RJ45</p>
+                </div>
+                <div class="image-card">
+                    <img src="Cable_denude.jpeg" alt="Câble Ethernet">
+                    <p><i class="fas fa-cable-car"></i> Câble Ethernet dénudé</p>
+                </div>
+                <div class="image-card">
+                    <img src="Infrastructure.jpeg" alt="Réseau informatique">
+                    <p><i class="fas fa-server"></i> Infrastructure réseau</p>
+                </div>
+            </div>
+            
+            <div class="note info-note">
+                <p><strong><i class="fas fa-lightbulb"></i> Astuce :</strong> Pour héberger vos propres images, utilisez des services comme <strong>ImgBB</strong> ou <strong>Imgur</strong>. Une fois l'image téléchargée, copiez le lien direct et remplacez les valeurs dans les attributs <code>src</code> des balises <code>&lt;img&gt;</code>.</p>
+            </div>
+        </section>
+
+        <!-- SECTION NORMES -->
+        <section id="normes">
+            <h2><i class="fas fa-code-branch"></i> Normes de Câblage T568A et T568B</h2>
+            <p>Il existe deux normes principales pour le câblage RJ45. La principale différence réside dans l'ordre des paires de fils <strong>orange</strong> et <strong>vert</strong>. La norme <strong>T568B</strong> est la plus couramment utilisée aujourd'hui, notamment en Amérique du Nord.</p>
+            
+            <div class="normes-comparaison">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Broche (Pin)</th>
+                            <th>Norme T568A</th>
+                            <th>Norme T568B</th>
+                            <th>Fonction Principale</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="t568a">
+                            <td>1</td>
+                            <td><span style="color:green">▉</span> Blanc/Vert</td>
+                            <td><span style="color:orange">▉</span> Blanc/Orange</td>
+                            <td>Transmission de données (TX+)</td>
+                        </tr>
+                        <tr class="t568b">
+                            <td>2</td>
+                            <td><span style="color:green">▉</span> Vert</td>
+                            <td><span style="color:orange">▉</span> Orange</td>
+                            <td>Transmission de données (TX-)</td>
+                        </tr>
+                        <tr class="t568a">
+                            <td>3</td>
+                            <td><span style="color:orange">▉</span> Blanc/Orange</td>
+                            <td><span style="color:green">▉</span> Blanc/Vert</td>
+                            <td>Réception de données (RX+)</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><span style="color:blue">▉</span> Bleu</td>
+                            <td><span style="color:blue">▉</span> Bleu</td>
+                            <td>Non utilisée pour le 100BASE-T</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td><span style="color:blue">▉</span> Blanc/Bleu</td>
+                            <td><span style="color:blue">▉</span> Blanc/Bleu</td>
+                            <td>Non utilisée pour le 100BASE-T</td>
+                        </tr>
+                        <tr class="t568b">
+                            <td>6</td>
+                            <td><span style="color:orange">▉</span> Orange</td>
+                            <td><span style="color:green">▉</span> Vert</td>
+                            <td>Réception de données (RX-)</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td><span style="color:brown">▉</span> Blanc/Marron</td>
+                            <td><span style="color:brown">▉</span> Blanc/Marron</td>
+                            <td>Alimentation PoE (optionnelle)</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td><span style="color:brown">▉</span> Marron</td>
+                            <td><span style="color:brown">▉</span> Marron</td>
+                            <td>Alimentation PoE (optionnelle)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="note" style="background-color: rgba(46, 204, 113, 0.1); border-left-color: var(--success-color);">
+                <p><strong><i class="fas fa-exclamation-triangle"></i> Règle importante :</strong> Pour un câble droit (standard), utilisez <strong>la même norme aux deux extrémités</strong> (T568A/T568A ou T568B/T568B). Un câble croisé (rarement nécessaire aujourd'hui) utilise T568A à une extrémité et T568B à l'autre.</p>
+            </div>
+        </section>
+
+        <!-- SECTION CÂBLES 6, 8 ou 12 FILS -->
+        <section id="cables-fils">
+            <h2><i class="fas fa-cable-car"></i> Câbles avec 6, 8 ou 12 fils</h2>
+            <p>En pratique, vous pouvez rencontrer des câbles avec différents nombres de fils. Voici comment identifier et utiliser chaque type :</p>
+            
+            <div class="cables-comparaison">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre de fils</th>
+                            <th>Utilisation principale</th>
+                            <th>Normes applicables</th>
+                            <th>Conseils d'identification</th>
+                            <th>Compatibilité Ethernet</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="cable-6-fils">
+                            <td><strong>6 fils</strong></td>
+                            <td>Téléphonie (RJ12/RJ11), anciens réseaux 10BASE-T</td>
+                            <td>RJ12, RJ11</td>
+                            <td>3 paires de couleurs (habituellement bleu, orange, vert)</td>
+                            <td>Seulement 10 Mbps (si compatible)</td>
+                        </tr>
+                        <tr class="cable-8-fils">
+                            <td><strong>8 fils</strong></td>
+                            <td>Réseau Ethernet standard (Fast Ethernet, Gigabit)</td>
+                            <td>T568A, T568B (RJ45)</td>
+                            <td>4 paires de couleurs (bleu, orange, vert, marron)</td>
+                            <td>Jusqu'à 10 Gbps (selon catégorie)</td>
+                        </tr>
+                        <tr class="cable-12-fils">
+                            <td><strong>12 fils</strong></td>
+                            <td>Téléphonie multiple (2 lignes), applications spécifiques</td>
+                            <td>RJ61, anciens standards téléphoniques</td>
+                            <td>6 paires de couleurs, souvent avec des bandes</td>
+                            <td>Non compatible Ethernet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3>Comment se comporter avec chaque type</h3>
+            
+            <div class="diagram-container">
+                <div class="diagram">
+                    <h4><i class="fas fa-phone"></i> Câble 6 fils (RJ12/RJ11)</h4>
+                    <p>Utilisé principalement pour la téléphonie ou d'anciens réseaux Ethernet 10BASE-T.</p>
+                    
+                    <div class="pin-diagram">
+                        <div class="pin-row">
+                            <div class="pin-number">1</div>
+                            <div class="pin-color" style="background-color: #3498db;">Blanc/Bleu</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">2</div>
+                            <div class="pin-color" style="background-color: #e74c3c;">Bleu</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">3</div>
+                            <div class="pin-color" style="background-color: #f39c12;">Blanc/Orange</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">4</div>
+                            <div class="pin-color" style="background-color: #2ecc71;">Orange</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">5</div>
+                            <div class="pin-color" style="background-color: #9b59b6;">Blanc/Vert</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">6</div>
+                            <div class="pin-color" style="background-color: #1abc9c;">Vert</div>
+                        </div>
+                    </div>
+                    
+                    <p><strong>Conseils :</strong></p>
+                    <ul style="text-align: left; margin-top: 10px;">
+                        <li>Pour l'Ethernet 10BASE-T, utiliser seulement les paires 1-2 et 3-6</li>
+                        <li>Pour la téléphonie, la paire centrale (broches 3-4) est généralement utilisée</li>
+                        <li>Ne pas confondre avec RJ45 (plus large)</li>
+                    </ul>
+                </div>
+                
+                <div class="diagram">
+                    <h4><i class="fas fa-network-wired"></i> Câble 8 fils (RJ45)</h4>
+                    <p>Standard pour les réseaux Ethernet modernes (Fast Ethernet, Gigabit, 10Gigabit).</p>
+                    
+                    <div class="pin-diagram">
+                        <div class="pin-row">
+                            <div class="pin-number">1</div>
+                            <div class="pin-color" style="background-color: #f39c12;">Blanc/Orange</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">2</div>
+                            <div class="pin-color" style="background-color: #d35400;">Orange</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">3</div>
+                            <div class="pin-color" style="background-color: #2ecc71;">Blanc/Vert</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">4</div>
+                            <div class="pin-color" style="background-color: #3498db;">Bleu</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">5</div>
+                            <div class="pin-color" style="background-color: #2980b9;">Blanc/Bleu</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">6</div>
+                            <div class="pin-color" style="background-color: #27ae60;">Vert</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">7</div>
+                            <div class="pin-color" style="background-color: #8e44ad;">Blanc/Marron</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">8</div>
+                            <div class="pin-color" style="background-color: #7d3c98;">Marron</div>
+                        </div>
+                    </div>
+                    
+                    <p><strong>Conseils :</strong></p>
+                    <ul style="text-align: left; margin-top: 10px;">
+                        <li>Respectez strictement T568A ou T568B</li>
+                        <li>Pour Gigabit Ethernet, les 4 paires sont nécessaires</li>
+                        <li>Vérifiez toujours le sertissage avec un testeur</li>
+                    </ul>
+                </div>
+                
+                <div class="diagram">
+                    <h4><i class="fas fa-phone-volume"></i> Câble 12 fils</h4>
+                    <p>Utilisé pour la téléphonie multiple (2 ou 3 lignes) ou applications spécialisées.</p>
+                    
+                    <div class="pin-diagram">
+                        <div class="pin-row">
+                            <div class="pin-number">1</div>
+                            <div class="pin-color" style="background-color: #3498db;">Blanc/Bleu</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">2</div>
+                            <div class="pin-color" style="background-color: #2980b9;">Bleu</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">3</div>
+                            <div class="pin-color" style="background-color: #f39c12;">Blanc/Orange</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">4</div>
+                            <div class="pin-color" style="background-color: #d35400;">Orange</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">5</div>
+                            <div class="pin-color" style="background-color: #2ecc71;">Blanc/Vert</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">6</div>
+                            <div class="pin-color" style="background-color: #27ae60;">Vert</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">7</div>
+                            <div class="pin-color" style="background-color: #e74c3c;">Blanc/Rouge</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">8</div>
+                            <div class="pin-color" style="background-color: #c0392b;">Rouge</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">9</div>
+                            <div class="pin-color" style="background-color: #8e44ad;">Blanc/Noir</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">10</div>
+                            <div class="pin-color" style="background-color: #7d3c98;">Noir</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">11</div>
+                            <div class="pin-color" style="background-color: #1abc9c;">Blanc/Jaune</div>
+                        </div>
+                        <div class="pin-row">
+                            <div class="pin-number">12</div>
+                            <div class="pin-color" style="background-color: #16a085;">Jaune</div>
+                        </div>
+                    </div>
+                    
+                    <p><strong>Conseils :</strong></p>
+                    <ul style="text-align: left; margin-top: 10px;">
+                        <li>Non compatible avec Ethernet</li>
+                        <li>Généralement pour téléphonie multi-lignes</li>
+                        <li>Identifier la paire centrale pour chaque ligne téléphonique</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="note warning-note">
+                <p><strong><i class="fas fa-exclamation-circle"></i> Attention :</strong> N'essayez pas d'utiliser un câble de téléphone (6 fils) pour un réseau Ethernet moderne. Même si physiquement le connecteur RJ11 peut s'insérer dans une prise RJ45, cela peut endommager l'équipement et ne fournira pas une connexion réseau fiable.</p>
+            </div>
+            
+            <h3>Recommandations pratiques</h3>
+            <div class="etapes">
+                <div class="etape">
+                    <div class="etape-numero">1</div>
+                    <div>
+                        <h3>Identifier visuellement</h3>
+                        <p>Comptez les fils et observez les couleurs. Les câbles Ethernet standard (8 fils) ont toujours 4 paires avec les couleurs bleu, orange, vert et marron, chaque paire ayant un fil solide et un fil rayé.</p>
+                    </div>
+                </div>
+                
+                <div class="etape">
+                    <div class="etape-numero">2</div>
+                    <div>
+                        <h3>Vérifier le connecteur</h3>
+                        <p>Un connecteur RJ45 est plus large qu'un RJ11/RJ12. Si le connecteur est étroit et ne remplit pas toute la largeur de la prise Ethernet, c'est probablement un RJ11/RJ12.</p>
+                    </div>
+                </div>
+                
+                <div class="etape">
+                    <div class="etape-numero">3</div>
+                    <div>
+                        <h3>Utiliser un testeur</h3>
+                        <p>Un testeur de câble peut vous indiquer combien de fils sont actifs et leur configuration. C'est le moyen le plus fiable pour identifier un type de câble inconnu.</p>
+                    </div>
+                </div>
+                
+                <div class="etape">
+                    <div class="etape-numero">4</div>
+                    <div>
+                        <h3>Adapter l'utilisation</h3>
+                        <p>Pour un réseau moderne, utilisez toujours du câble 8 fils (Cat5e minimum). Réservez les câbles 6 et 12 fils pour la téléphonie ou des applications spécifiques.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION ÉTAPES -->
+        <section id="etapes">
+            <h2><i class="fas fa-list-ol"></i> Tutoriel de Sertissage RJ45</h2>
+            <p>Suivez ces étapes détaillées pour créer votre propre câble Ethernet professionnel :</p>
+            
+            <div class="etapes">
+                <div class="etape">
+                    <div class="etape-numero">1</div>
+                    <div>
+                        <h3>Préparation du câble</h3>
+                        <p>À l'aide d'une pince à dénuder, retirez environ 2 cm de la gaine extérieure du câble Ethernet. Faites attention à ne pas endommager les fils intérieurs isolés.</p>
+                        <small><i class="fas fa-clock"></i> Durée estimée : 1 minute</small>
+                    </div>
+                </div>
+                
+                <div class="etape">
+                    <div class="etape-numero">2</div>
+                    <div>
+                        <h3>Alignement des fils</h3>
+                        <p>Démêlez les paires de fils et alignez-les selon l'ordre de la norme choisie (T568A ou T568B). Gardez les fils bien droits et parallèles pour une insertion facile.</p>
+                        <small><i class="fas fa-tips"></i> Conseil : Maintenez les fils serrés entre vos doigts</small>
+                    </div>
+                </div>
+                
+                <div class="etape">
+                    <div class="etape-numero">3</div>
+                    <div>
+                        <h3>Coupe précise</h3>
+                        <p>À l'aide d'une pince coupante, coupez les fils de sorte qu'il ne reste qu'environ 1,5 cm de fils alignés au-delà de la gaine. La coupe doit être nette et droite.</p>
+                        <small><i class="fas fa-ruler"></i> Longueur optimale : 1.2 à 1.8 cm</small>
+                    </div>
+                </div>
+                
+                <div class="etape">
+                    <div class="etape-numero">4</div>
+                    <div>
+                        <h3>Insertion dans le connecteur</h3>
+                        <p>Insérez délicatement les fils dans le connecteur RJ45 en vous assurant que chacun suit le bon chemin et atteint le fond du connecteur. La gaine doit entrer légèrement dans le connecteur.</p>
+                        <small><i class="fas fa-check-circle"></i> Vérifiez l'ordre des couleurs avant de sertir</small>
+                    </div>
+                </div>
+                
+                <div class="etape">
+                    <div class="etape-numero">5</div>
+                    <div>
+                        <h3>Sertissage professionnel</h3>
+                        <p>Placez le connecteur dans la pince à sertir et appuyez fermement jusqu'à ce que vous entendiez un clic. Vérifiez que les contacts percent l'isolant de chaque fil.</p>
+                        <small><i class="fas fa-hand-paper"></i> Appliquez une pression ferme et constante</small>
+                    </div>
+                </div>
+                
+                <div class="etape">
+                    <div class="etape-numero">6</div>
+                    <div>
+                        <h3>Test de qualité</h3>
+                        <p>Utilisez un testeur de câble pour vérifier la continuité de chaque fil et vous assurer qu'il n'y a pas de courts-circuits ou de fils inversés. Testez les deux extrémités.</p>
+                        <small><i class="fas fa-vial"></i> Testez toujours vos câbles avant utilisation</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION OUTILS -->
+        <section id="outils">
+            <h2><i class="fas fa-toolbox"></i> Outils et Équipement</h2>
+            <p>Pour réaliser un câblage RJ45 correctement, vous aurez besoin des outils suivants. Investir dans des outils de qualité garantit des résultats professionnels :</p>
+            
+            <div class="image-container">
+                <div class="image-card">
+                    <img src="pince.jpeg" alt="Pince à sertir">
+                    <p><i class="fas fa-grip"></i> Pince à sertir RJ45</p>
+                </div>
+                <div class="image-card">
+                    <img src="Testeur.jpeg">
+                    <p><i class="fas fa-tachometer-alt"></i> Testeur de câble réseau</p>
+                </div>
+                <div class="image-card">
+                    <img src="Pince_denuder.jpeg">
+                    <p><i class="fas fa-cut"></i> Pince à dénuder / couper</p>
+                </div>
+            </div>
+            
+            <div class="note" style="background-color: rgba(155, 89, 182, 0.1); border-left-color: #9b59b6;">
+                <p><strong><i class="fas fa-medal"></i> Conseil professionnel :</strong> Investissez dans une pince à sertir de bonne qualité avec des lames en acier trempé. Une connexion mal sertie peut causer des pertes de données et nécessiter un remplacement prématuré du câble.</p>
+            </div>
+        </section>
+
+        <!-- SECTION QUIZ -->
+        <section id="quiz" class="quiz-container">
+            <h2><i class="fas fa-question-circle"></i> Quiz RJ45 - Testez vos connaissances</h2>
+            <p>Vérifiez votre compréhension du câblage RJ45 avec ce quiz interactif de 4 questions sélectionnées aléatoirement parmi 50 questions :</p>
+            
+            <div id="quizQuestionsContainer">
+                <!-- Les questions seront générées ici dynamiquement -->
+            </div>
+            
+            <div class="quiz-result" id="quizResult"></div>
+            
+            <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
+                <button class="btn" id="submitQuiz">
+                    <i class="fas fa-paper-plane"></i> Vérifier mes réponses
+                </button>
+                <button class="btn" id="newQuiz" style="background: linear-gradient(135deg, #9b59b6, #8e44ad);">
+                    <i class="fas fa-random"></i> Nouveau quiz (4 questions)
+                </button>
+                <button class="btn" id="resetQuiz" style="background: linear-gradient(135deg, #95a5a6, #7f8c8d);">
+                    <i class="fas fa-redo"></i> Recommencer
+                </button>
+            </div>
+            
+            <div id="quizStats" style="margin-top: 20px; padding: 15px; background-color: rgba(0,0,0,0.03); border-radius: 8px; display: none;">
+                <p><i class="fas fa-chart-bar"></i> <strong>Statistiques :</strong> <span id="correctCount">0</span> bonnes réponses sur <span id="totalQuestions">4</span> (<span id="percentage">0%</span>)</p>
+                <div id="explanationContainer" style="margin-top: 15px;"></div>
+            </div>
+        </section>
+
+        <!-- SECTION CALCULATEUR -->
+        <section id="calculateur" class="calculator">
+            <h2><i class="fas fa-calculator"></i> Calculateur de câble (FCFA)</h2>
+            <p>Calculez le coût estimé de votre projet de câblage en Francs CFA (FCFA) :</p>
+            
+            <div class="calculator-input">
+                <input type="number" id="distance" placeholder="Distance en mètres" min="1" max="100">
+                <select id="typeCable">
+                    <option value="cat5e">Catégorie 5e</option>
+                    <option value="cat6">Catégorie 6</option>
+                    <option value="cat6a">Catégorie 6a</option>
+                    <option value="cat7">Catégorie 7</option>
+                </select>
+                <select id="typeInstallation">
+                    <option value="interieur">Intérieur</option>
+                    <option value="exterieur">Extérieur</option>
+                    <option value="plenum">Espace de ventilation</option>
+                </select>
+            </div>
+            
+            <button class="btn" id="calculateBtn">
+                <i class="fas fa-calculator"></i> Calculer le coût (FCFA)
+            </button>
+            
+            <div class="calculator-result" id="calculatorResult">
+                <!-- Résultat affiché ici dynamiquement -->
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 20px;">
+                <div style="text-align: left;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 10px;"><i class="fas fa-network-wired"></i> RJ45 Pro</h3>
+                    <p>Votre guide ultime pour le câblage Ethernet</p>
+                </div>
+                <div style="text-align: right;">
+                    <p><i class="fas fa-download"></i> Guide PDF disponible</p>
+                    <p><i class="fas fa-mobile-alt"></i> Site responsive</p>
+                </div>
+            </div>
+            <p>© 2023 Tutoriel RJ45 - Site éducatif sur le câblage Ethernet</p>
+            <p>Ce site est un exemple éducatif. Les images peuvent être remplacées par vos propres ressources.</p>
+            <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.8;">
+                <i class="fas fa-code"></i> Développé avec HTML, CSS et JavaScript par Mbairamadji Clark
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== GESTION DU THÈME =====
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        if (localStorage.getItem('theme') === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        
+        // ===== MENU MOBILE =====
+        const menuToggle = document.getElementById('menuToggle');
+        const mainMenu = document.getElementById('mainMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            mainMenu.classList.toggle('active');
+            menuToggle.innerHTML = mainMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    mainMenu.classList.remove('active');
+                    menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        });
+        
+        // ===== NAVIGATION SMOOTH ET ACTIVE =====
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (!targetElement) return;
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    document.querySelectorAll('nav a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            });
+            
+            window.addEventListener('scroll', function() {
+                let current = '';
+                const sections = document.querySelectorAll('section');
+                const scrollPosition = window.scrollY + 150;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                document.querySelectorAll('nav a').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+        
+        // ===== BASE DE DONNÉES DU QUIZ (50 questions) =====
+        const questionBank = [
+            {
+                question: "Quelle est la norme la plus couramment utilisée aujourd'hui ?",
+                options: ["T568A", "T568B", "Les deux sont également utilisées", "Cela dépend du pays"],
+                correct: 1,
+                explanation: "La norme T568B est la plus couramment utilisée, notamment en Amérique du Nord et dans la plupart des installations professionnelles."
+            },
+            {
+                question: "Combien de fils contient un câble Ethernet standard ?",
+                options: ["4 fils", "6 fils", "8 fils", "12 fils"],
+                correct: 2,
+                explanation: "Un câble Ethernet standard (Cat5e, Cat6, etc.) contient 4 paires torsadées, soit 8 fils au total."
+            },
+            {
+                question: "Quel outil est essentiel pour tester un câble RJ45 ?",
+                options: ["Un multimètre", "Un testeur de câble réseau", "Un tournevis", "Un oscilloscope"],
+                correct: 1,
+                explanation: "Un testeur de câble réseau spécialisé vérifie la continuité, l'ordre des fils et détecte les courts-circuits."
+            },
+            {
+                question: "Quelle est la longueur maximale recommandée pour un câble Ethernet ?",
+                options: ["50 mètres", "100 mètres", "150 mètres", "200 mètres"],
+                correct: 1,
+                explanation: "La longueur maximale pour un câble Ethernet est de 100 mètres (90m de câble + 10m de raccordements)."
+            },
+            {
+                question: "Quelle paire de fils est utilisée pour la transmission dans la norme T568B ?",
+                options: ["Paire bleue", "Paire verte", "Paire orange", "Paire marron"],
+                correct: 2,
+                explanation: "Dans la norme T568B, la paire orange (fils 1 et 2) est utilisée pour la transmission (TX)."
+            },
+            {
+                question: "Quelle est la fonction principale de la paire bleue dans un câble RJ45 ?",
+                options: ["Transmission de données", "Réception de données", "Téléphonie ou données secondaires", "Alimentation PoE"],
+                correct: 2,
+                explanation: "La paire bleue (fils 4 et 5) est souvent utilisée pour la téléphonie ou des données secondaires dans les installations mixtes."
+            },
+            {
+                question: "Qu'est-ce que le PoE (Power over Ethernet) ?",
+                options: ["Un protocole de sécurité", "Une méthode de transmission de l'électricité via le câble Ethernet", "Un type de connecteur", "Une norme de câblage"],
+                correct: 1,
+                explanation: "Le PoE permet d'alimenter des appareils (caméras, téléphones IP) via le câble Ethernet, éliminant le besoin d'une alimentation séparée."
+            },
+            {
+                question: "Quelle est la vitesse maximale du câble Cat5e ?",
+                options: ["100 Mbps", "1 Gbps", "10 Gbps", "100 Gbps"],
+                correct: 1,
+                explanation: "Le câble Cat5e supporte jusqu'à 1 Gbps (Gigabit Ethernet) sur une distance de 100 mètres."
+            },
+            {
+                question: "Quels sont les fils 1 et 2 dans la norme T568A ?",
+                options: ["Blanc/Orange et Orange", "Blanc/Vert et Vert", "Blanc/Bleu et Bleu", "Blanc/Marron et Marron"],
+                correct: 1,
+                explanation: "En T568A, les fils 1 et 2 sont Blanc/Vert et Vert (paire de transmission)."
+            },
+            {
+                question: "Pourquoi utilise-t-on des paires torsadées dans les câbles Ethernet ?",
+                options: ["Pour réduire les interférences électromagnétiques", "Pour augmenter la résistance mécanique", "Pour faciliter l'identification des fils", "Pour réduire le coût de production"],
+                correct: 0,
+                explanation: "Les torsades annulent les interférences électromagnétiques entre les paires, améliorant la qualité du signal."
+            },
+            {
+                question: "Quelle est la différence principale entre un câble droit et un câble croisé ?",
+                options: ["La longueur", "L'épaisseur des fils", "L'ordre des fils aux extrémités", "Le type d'isolant"],
+                correct: 2,
+                explanation: "Un câble droit utilise la même norme aux deux extrémités, tandis qu'un câble croisé utilise T568A à une extrémité et T568B à l'autre."
+            },
+            {
+                question: "Quelle catégorie de câble est recommandée pour le Gigabit Ethernet ?",
+                options: ["Cat3", "Cat5", "Cat5e", "Cat7"],
+                correct: 2,
+                explanation: "Le Cat5e est le minimum recommandé pour le Gigabit Ethernet (1000 Mbps)."
+            },
+            {
+                question: "À quoi sert un testeur de câble réseau ?",
+                options: ["À mesurer la vitesse de connexion", "À vérifier la continuité et l'ordre des fils", "À couper le câble", "À sertir les connecteurs"],
+                correct: 1,
+                explanation: "Un testeur vérifie que tous les fils sont correctement connectés et dans le bon ordre."
+            },
+            {
+                question: "Quelle est la broche 1 dans un connecteur RJ45 ?",
+                options: ["À gauche quand le clip est en bas", "À droite quand le clip est en bas", "Au centre", "Cela dépend de la norme"],
+                correct: 0,
+                explanation: "La broche 1 est à l'extrême gauche quand on regarde le connecteur avec le clip en bas et les contacts face à soi."
+            },
+            {
+                question: "Quel type de câble est requis pour le 10 Gigabit Ethernet sur 100 m ?",
+                options: ["Cat5e", "Cat6", "Cat6a", "Cat7"],
+                correct: 2,
+                explanation: "Le Cat6a est conçu pour supporter 10 Gbps sur 100 mètres."
+            },
+            {
+                question: "Qu'est-ce qu'un câble Plenum ?",
+                options: ["Un câble de couleur rouge", "Un câble résistant au feu pour les espaces de ventilation", "Un câble plus flexible", "Un câble étanche"],
+                correct: 1,
+                explanation: "Les câbles Plenum ont une gaine spéciale résistante au feu pour être installés dans les espaces de ventilation."
+            },
+            {
+                question: "Quelle est la fréquence maximale du câble Cat6 ?",
+                options: ["100 MHz", "250 MHz", "500 MHz", "1000 MHz"],
+                correct: 1,
+                explanation: "Le câble Cat6 supporte jusqu'à 250 MHz, contre 100 MHz pour le Cat5e."
+            },
+            {
+                question: "Combien de paires sont utilisées pour le Fast Ethernet (100 Mbps) ?",
+                options: ["1 paire", "2 paires", "3 paires", "4 paires"],
+                correct: 1,
+                explanation: "Le Fast Ethernet n'utilise que 2 paires (4 fils) sur les 4 disponibles."
+            },
+            {
+                question: "Quelle est la couleur du fil 5 dans la norme T568B ?",
+                options: ["Blanc/Bleu", "Bleu", "Blanc/Vert", "Vert"],
+                correct: 0,
+                explanation: "Le fil 5 est toujours Blanc/Bleu dans les deux normes T568A et T568B."
+            },
+            {
+                question: "Quelle est la principale cause d'échec du sertissage RJ45 ?",
+                options: ["Fils mal ordonnés", "Fils trop courts", "Fils trop longs", "Toutes ces réponses"],
+                correct: 3,
+                explanation: "Toutes ces erreurs peuvent causer un mauvais sertissage : ordre incorrect, fils trop courts ne touchant pas les contacts, ou fils trop longs laissant la gaine hors du connecteur."
+            },
+            {
+                question: "Quelle est la vitesse maximale du câble Cat6a ?",
+                options: ["1 Gbps", "10 Gbps", "40 Gbps", "100 Gbps"],
+                correct: 1,
+                explanation: "Le Cat6a supporte 10 Gbps sur 100 mètres."
+            },
+            {
+                question: "Quels outils sont nécessaires pour créer un câble RJ45 ?",
+                options: ["Pince à sertir et testeur", "Tournevis et marteau", "Fer à souder et multimètre", "Aucun outil spécial"],
+                correct: 0,
+                explanation: "Une pince à sertir pour connecter les fils au connecteur, et un testeur pour vérifier le travail."
+            },
+            {
+                question: "Quelle est la différence entre UTP et STP ?",
+                options: ["La couleur", "La présence d'un blindage", "Le nombre de paires", "Le type de connecteur"],
+                correct: 1,
+                explanation: "UTP (Unshielded Twisted Pair) n'a pas de blindage, STP (Shielded Twisted Pair) a un blindage contre les interférences."
+            },
+            {
+                question: "Quelle est la norme pour les câbles croisés modernes ?",
+                options: ["T568A-T568A", "T568B-T568B", "T568A-T568B", "T568B-T568A"],
+                correct: 2,
+                explanation: "Un câble croisé utilise T568A à une extrémité et T568B à l'autre."
+            },
+            {
+                question: "Quelle est la durée de vie typique d'un câble Ethernet bien installé ?",
+                options: ["5 ans", "10 ans", "15-20 ans", "Plus de 25 ans"],
+                correct: 3,
+                explanation: "Un câble Ethernet de qualité, bien installé, peut durer plus de 25 ans."
+            },
+            {
+                question: "Quelle est la fonction des fils 7 et 8 dans les deux normes ?",
+                options: ["Transmission de données", "Réception de données", "Réservés pour future utilisation", "Peuvent être utilisés pour le PoE"],
+                correct: 3,
+                explanation: "Les fils 7 et 8 sont souvent utilisés pour l'alimentation PoE dans les installations modernes."
+            },
+            {
+                question: "Quelle est la couleur du fil 3 dans la norme T568A ?",
+                options: ["Blanc/Orange", "Orange", "Blanc/Vert", "Vert"],
+                correct: 0,
+                explanation: "En T568A, le fil 3 est Blanc/Orange."
+            },
+            {
+                question: "Quelle est la vitesse de l'Ethernet 10BASE-T ?",
+                options: ["10 Mbps", "100 Mbps", "1 Gbps", "10 Gbps"],
+                correct: 0,
+                explanation: "10BASE-T est la version originale à 10 Mbps."
+            },
+            {
+                question: "Quelle est la principale limitation de distance des câbles Ethernet ?",
+                options: ["La résistance des fils", "L'affaiblissement du signal", "Le poids du câble", "Le coût"],
+                correct: 1,
+                explanation: "L'affaiblissement (atténuation) du signal limite la distance à environ 100 mètres."
+            },
+            {
+                question: "Quelle catégorie de câble est minimale pour le PoE+ (30W) ?",
+                options: ["Cat3", "Cat5", "Cat5e", "Cat6a"],
+                correct: 2,
+                explanation: "Le Cat5e est le minimum recommandé pour le PoE+ en raison de sa meilleure gestion de la chaleur."
+            },
+            {
+                question: "Quelle est la broche pour la transmission positive (TX+) en T568B ?",
+                options: ["Broche 1", "Broche 2", "Broche 3", "Broche 6"],
+                correct: 0,
+                explanation: "En T568B, la broche 1 (Blanc/Orange) est TX+."
+            },
+            {
+                question: "Quelle est la norme EIA/TIA pour le câblage réseau ?",
+                options: ["568", "569", "570", "571"],
+                correct: 0,
+                explanation: "La norme EIA/TIA 568 définit les standards pour le câblage réseau."
+            },
+            {
+                question: "Quelle est la différence entre solid core et stranded core ?",
+                options: ["La couleur", "La flexibilité", "Le prix", "La vitesse"],
+                correct: 1,
+                explanation: "Solid core (fil plein) pour installations fixes, stranded core (fil multibrin) pour câbles de raccordement flexibles."
+            },
+            {
+                question: "Quelle est la vitesse de l'Ethernet 1000BASE-T ?",
+                options: ["100 Mbps", "1 Gbps", "10 Gbps", "100 Gbps"],
+                correct: 1,
+                explanation: "1000BASE-T est le Gigabit Ethernet (1 Gbps)."
+            },
+            {
+                question: "Quelle est la fonction du clip sur un connecteur RJ45 ?",
+                options: ["Verrouiller le connecteur dans la prise", "Identifier la norme", "Protéger les fils", "Améliorer le signal"],
+                correct: 0,
+                explanation: "Le clip verrouille le connecteur dans la prise Ethernet pour une connexion sécurisée."
+            },
+            {
+                question: "Quelle est la fréquence du câble Cat5e ?",
+                options: ["100 MHz", "250 MHz", "500 MHz", "1000 MHz"],
+                correct: 0,
+                explanation: "Le Cat5e supporte jusqu'à 100 MHz."
+            },
+            {
+                question: "Quels sont les fils de la paire 2 en T568B ?",
+                options: ["Blanc/Orange et Orange", "Blanc/Vert et Vert", "Blanc/Bleu et Bleu", "Blanc/Marron et Marron"],
+                correct: 1,
+                explanation: "En T568B, la paire 2 est Blanc/Vert et Vert (broches 3 et 6)."
+            },
+            {
+                question: "Quelle est la norme pour les prises murales RJ45 ?",
+                options: ["T568A uniquement", "T568B uniquement", "Les deux sont acceptables", "Une troisième norme spécifique"],
+                correct: 2,
+                explanation: "Les deux normes sont acceptables, mais il faut être cohérent dans toute l'installation."
+            },
+            {
+                question: "Quelle est la vitesse de l'Ethernet 10GBASE-T ?",
+                options: ["1 Gbps", "10 Gbps", "40 Gbps", "100 Gbps"],
+                correct: 1,
+                explanation: "10GBASE-T est l'Ethernet à 10 Gbps."
+            },
+            {
+                question: "Quelle est la couleur du fil 4 dans les deux normes ?",
+                options: ["Bleu", "Blanc/Bleu", "Blanc/Vert", "Blanc/Orange"],
+                correct: 0,
+                explanation: "Le fil 4 est toujours Bleu dans les deux normes."
+            },
+            {
+                question: "Quelle est la distance maximale pour le 10GBASE-T sur Cat6 ?",
+                options: ["37 mètres", "55 mètres", "100 mètres", "150 mètres"],
+                correct: 1,
+                explanation: "Le Cat6 supporte 10 Gbps mais seulement sur 55 mètres maximum."
+            },
+            {
+                question: "Quelle est la principale caractéristique du câble Cat7 ?",
+                options: ["Connecteurs différents", "Blindage individuel de chaque paire", "Fils plus épais", "Couleur différente"],
+                correct: 1,
+                explanation: "Le Cat7 a un blindage individuel pour chaque paire (S/FTP) et un blindage global."
+            },
+            {
+                question: "Quels sont les fils utilisés pour le PoE mode A ?",
+                options: ["Paires 1-2 et 3-6", "Paires 4-5 et 7-8", "Toutes les paires", "Aucune paire"],
+                correct: 0,
+                explanation: "Le PoE mode A utilise les paires de données (1-2 et 3-6) pour transmettre l'alimentation."
+            },
+            {
+                question: "Quelle est la broche pour la réception négative (RX-) en T568A ?",
+                options: ["Broche 1", "Broche 3", "Broche 6", "Broche 8"],
+                correct: 2,
+                explanation: "En T568A, la broche 6 (Orange) est RX-."
+            },
+            {
+                question: "Quelle est la norme pour les câbles dans les bâtiments commerciaux ?",
+                options: ["T568A", "T568B", "Les deux sont utilisées", "Cela dépend du continent"],
+                correct: 2,
+                explanation: "Les deux normes sont utilisées, avec une préférence pour T568B en Amérique et T568A dans certains pays."
+            },
+            {
+                question: "Quelle est la vitesse de l'Ethernet 2.5GBASE-T ?",
+                options: ["1 Gbps", "2.5 Gbps", "5 Gbps", "10 Gbps"],
+                correct: 1,
+                explanation: "2.5GBASE-T est l'Ethernet à 2.5 Gbps, souvent utilisé avec le Cat5e existant."
+            },
+            {
+                question: "Quelle est la couleur du fil 8 dans les deux normes ?",
+                options: ["Marron", "Blanc/Marron", "Bleu", "Blanc/Bleu"],
+                correct: 0,
+                explanation: "Le fil 8 est toujours Marron dans les deux normes."
+            },
+            {
+                question: "Quelle est la distance maximale pour le PoE ?",
+                options: ["50 mètres", "75 mètres", "100 mètres", "150 mètres"],
+                correct: 2,
+                explanation: "Le PoE fonctionne sur la même distance maximale que l'Ethernet : 100 mètres."
+            },
+            {
+                question: "Quelle est la norme pour le câblage résidentiel ?",
+                options: ["T568A recommandée", "T568B recommandée", "Peu importe", "Une norme spécifique résidentielle"],
+                correct: 1,
+                explanation: "T568B est généralement recommandée pour les installations résidentielles."
+            },
+            {
+                question: "Quelle est la vitesse de l'Ethernet 5GBASE-T ?",
+                options: ["1 Gbps", "2.5 Gbps", "5 Gbps", "10 Gbps"],
+                correct: 2,
+                explanation: "5GBASE-T est l'Ethernet à 5 Gbps, un compromis entre 2.5G et 10G."
+            }
+        ];
+        
+        // ===== SYSTÈME DE QUIZ =====
+        let currentQuestions = [];
+        let userAnswers = {};
+        let quizHistory = [];
+        
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+        
+        function selectRandomQuestions() {
+            const shuffled = shuffleArray([...questionBank]);
+            return shuffled.slice(0, 4);
+        }
+        
+        function displayQuestions() {
+            const container = document.getElementById('quizQuestionsContainer');
+            container.innerHTML = '';
+            userAnswers = {};
+            
+            currentQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'quiz-question';
+                questionDiv.innerHTML = `
+                    <h3>Question ${index + 1} : ${q.question}</h3>
+                    <div class="quiz-options">
+                        ${q.options.map((option, optIndex) => `
+                            <div class="quiz-option" data-question="${index}" data-option="${optIndex}">
+                                <span class="option-letter">${String.fromCharCode(65 + optIndex)}</span>. ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+            
+            // Ajouter les écouteurs d'événements
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionIndex = parseInt(this.getAttribute('data-question'));
+                    const optionIndex = parseInt(this.getAttribute('data-option'));
+                    
+                    // Désélectionner toutes les options pour cette question
+                    document.querySelectorAll(`.quiz-option[data-question="${questionIndex}"]`).forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Sélectionner cette option
+                    this.classList.add('selected');
+                    userAnswers[questionIndex] = optionIndex;
+                });
+            });
+            
+            // Réinitialiser les résultats
+            document.getElementById('quizResult').className = 'quiz-result';
+            document.getElementById('quizResult').style.display = 'none';
+            document.getElementById('quizStats').style.display = 'none';
+        }
+        
+        function checkQuiz() {
+            if (Object.keys(userAnswers).length < 4) {
+                alert('Veuillez répondre à toutes les questions avant de soumettre !');
+                return;
+            }
+            
+            let score = 0;
+            const explanations = [];
+            
+            // Vérifier chaque réponse
+            currentQuestions.forEach((q, index) => {
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === q.correct;
+                const optionElements = document.querySelectorAll(`.quiz-option[data-question="${index}"]`);
+                
+                if (isCorrect) {
+                    score++;
+                    optionElements[userAnswer].classList.add('correct');
+                } else {
+                    optionElements[userAnswer].classList.add('incorrect');
+                    optionElements[q.correct].classList.add('correct');
+                }
+                
+                // Préparer l'explication
+                if (!isCorrect) {
+                    explanations.push(`
+                        <div class="explanation-item" style="margin-bottom: 10px; padding: 10px; background-color: rgba(231, 76, 60, 0.1); border-radius: 5px;">
+                            <p><strong>Question ${index + 1} :</strong> ${q.question}</p>
+                            <p><strong>Votre réponse :</strong> ${q.options[userAnswer]}</p>
+                            <p><strong>Bonne réponse :</strong> ${q.options[q.correct]}</p>
+                            <p><strong>Explication :</strong> ${q.explanation}</p>
+                        </div>
+                    `);
+                }
+            });
+            
+            // Calculer le pourcentage
+            const percentage = Math.round((score / 4) * 100);
+            
+            // Mettre à jour les statistiques
+            document.getElementById('correctCount').textContent = score;
+            document.getElementById('totalQuestions').textContent = '4';
+            document.getElementById('percentage').textContent = `${percentage}%`;
+            
+            // Afficher les explications si nécessaire
+            const explanationContainer = document.getElementById('explanationContainer');
+            if (explanations.length > 0) {
+                explanationContainer.innerHTML = `
+                    <h4 style="margin-bottom: 10px; color: var(--accent-color);"><i class="fas fa-lightbulb"></i> Explications :</h4>
+                    ${explanations.join('')}
+                `;
+            } else {
+                explanationContainer.innerHTML = `
+                    <div style="padding: 15px; background-color: rgba(46, 204, 113, 0.1); border-radius: 5px;">
+                        <p><i class="fas fa-trophy"></i> <strong>Parfait !</strong> Vous avez toutes les bonnes réponses.</p>
+                    </div>
+                `;
+            }
+            
+            // Afficher le résultat
+            const quizResult = document.getElementById('quizResult');
+            quizResult.className = `quiz-result ${percentage >= 70 ? 'success' : 'error'} show`;
+            
+            if (percentage >= 90) {
+                quizResult.innerHTML = `<i class="fas fa-trophy"></i> Excellent ! ${score}/4 (${percentage}%)`;
+            } else if (percentage >= 70) {
+                quizResult.innerHTML = `<i class="fas fa-thumbs-up"></i> Bon travail ! ${score}/4 (${percentage}%)`;
+            } else if (percentage >= 50) {
+                quizResult.innerHTML = `<i class="fas fa-graduation-cap"></i> Pas mal ! ${score}/4 (${percentage}%)`;
+            } else {
+                quizResult.innerHTML = `<i class="fas fa-book"></i> Continuez à apprendre ! ${score}/4 (${percentage}%)`;
+            }
+            
+            // Afficher les statistiques
+            document.getElementById('quizStats').style.display = 'block';
+            
+            // Ajouter à l'historique
+            quizHistory.push({
+                date: new Date().toLocaleString(),
+                score: score,
+                percentage: percentage,
+                questions: currentQuestions.map(q => q.question)
+            });
+        }
+        
+        function startNewQuiz() {
+            currentQuestions = selectRandomQuestions();
+            displayQuestions();
+        }
+        
+        // Initialiser le quiz
+        startNewQuiz();
+        
+        // Écouteurs d'événements pour les boutons du quiz
+        document.getElementById('submitQuiz').addEventListener('click', checkQuiz);
+        document.getElementById('newQuiz').addEventListener('click', startNewQuiz);
+        document.getElementById('resetQuiz').addEventListener('click', displayQuestions);
+        
+        // ===== CALCULATEUR EN FCFA =====
+        const calculateBtn = document.getElementById('calculateBtn');
+        const calculatorResult = document.getElementById('calculatorResult');
+        
+        // Prix au mètre estimés en FCFA pour chaque type de câble
+        const cablePrices = {
+            'cat5e': 50,   // ~50 FCFA/m
+            'cat6': 75,    // ~75 FCFA/m
+            'cat6a': 112,  // ~112 FCFA/m
+            'cat7': 156    // ~156 FCFA/m
+        };
+        
+        // Taux de change approximatifs (à ajuster si nécessaire)
+        const exchangeRate = {
+            usd: 557.33, // 1 USD = 557.33 XOF
+            eur: 655.96  // 1 EUR = 655.96 XOF
+        };
+        
+        calculateBtn.addEventListener('click', function() {
+            const distance = parseFloat(document.getElementById('distance').value);
+            const typeCable = document.getElementById('typeCable').value;
+            const typeInstallation = document.getElementById('typeInstallation').value;
+            
+            if (!distance || distance < 1 || distance > 100) {
+                calculatorResult.innerHTML = '<p style="color: var(--accent-color);"><i class="fas fa-exclamation-triangle"></i> Veuillez entrer une distance valide (1-100 m)</p>';
+                calculatorResult.classList.add('show');
+                return;
+            }
+            
+            // Facteurs de marge selon le type d'installation
+            const marginFactors = {
+                'interieur': 1.1,
+                'exterieur': 1.2,
+                'plenum': 1.15
+            };
+            const margin = marginFactors[typeInstallation] || 1.1;
+            
+            // Récupérer le prix au mètre en FCFA
+            const pricePerMeterXOF = cablePrices[typeCable];
+            const totalLength = Math.ceil(distance * margin);
+            const estimatedCostXOF = Math.round(totalLength * pricePerMeterXOF);
+            
+            // Conversions en USD et EUR (optionnel)
+            const estimatedCostUSD = (estimatedCostXOF / exchangeRate.usd).toFixed(2);
+            const estimatedCostEUR = (estimatedCostXOF / exchangeRate.eur).toFixed(2);
+            
+            // Formater le prix en FCFA avec séparateurs de milliers
+            const formattedCostXOF = estimatedCostXOF.toLocaleString('fr-FR');
+            
+            // Afficher les résultats
+            calculatorResult.innerHTML = `
+                <h3><i class="fas fa-calculator"></i> Résultat du calcul</h3>
+                <p><strong>Longueur à prévoir :</strong> ${totalLength} mètres (distance réelle : ${distance}m + marge de ${Math.round((margin-1)*100)}%)</p>
+                <p><strong>Type de câble :</strong> ${document.getElementById('typeCable').options[document.getElementById('typeCable').selectedIndex].text}</p>
+                <p><strong>Coût estimé :</strong> <span class="highlight-cost">${formattedCostXOF} FCFA</span></p>
+                <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                    <i class="fas fa-exchange-alt"></i> Équivalents approximatifs : 
+                    ${estimatedCostUSD} USD / ${estimatedCostEUR} EUR
+                </p>
+                ${distance > 90 ? 
+                    '<p style="color: var(--accent-color); margin-top: 10px;"><i class="fas fa-exclamation-circle"></i> <strong>Note :</strong> Pour des distances supérieures à 90m, envisagez d\'ajouter un répéteur ou un switch intermédiaire.</p>' : 
+                    distance < 10 ? 
+                    '<p style="color: var(--success-color); margin-top: 10px;"><i class="fas fa-check-circle"></i> <strong>Parfait :</strong> Cette distance est idéale pour une connexion stable.</p>' : 
+                    '<p style="color: var(--success-color); margin-top: 10px;"><i class="fas fa-check-circle"></i> <strong>Distance optimale :</strong> Dans les limites recommandées pour Ethernet.</p>'
+                }
+                <p style="margin-top: 15px; font-size: 0.9em; opacity: 0.8;">
+                    <i class="fas fa-info-circle"></i> Ces calculs sont donnés à titre indicatif. Les prix réels peuvent varier selon les fournisseurs.
+                </p>
+            `;
+            
+            calculatorResult.classList.add('show');
+        });
+        
+        // ===== IMPRESSION =====
+        document.getElementById('printBtn').addEventListener('click', function() {
+            window.print();
+        });
+        
+        // ===== ANIMATIONS AU SCROLL =====
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const windowHeight = window.innerHeight;
+            
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                const sectionVisible = 150;
+                
+                if (sectionTop < windowHeight - sectionVisible) {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        
+        // Initialiser les animations
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        });
+        
+        // Déclencher l'animation initiale
+        setTimeout(() => {
+            document.querySelectorAll('section').forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (sectionTop < windowHeight - 100) {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }
+            });
+        }, 300);
+    </script>
+</body>
+</html>
